@@ -125,43 +125,43 @@ The following images showcase the 10 pages of the interactive Power BI dashboard
 
 ### Dashboard Page 01
 
-![Dashboard Page 01](screenshots/dashboard-01.png)
+![Dashboard Page 01](screenshots/dashboard-01.jpeg)
 
 ### Dashboard Page 02
 
-![Dashboard Page 02](screenshots/dashboard-02.png)
+![Dashboard Page 02](screenshots/dashboard-02.jpeg)
 
 ### Dashboard Page 03
 
-![Dashboard Page 03](screenshots/dashboard-03.png)
+![Dashboard Page 03](screenshots/dashboard-03.jpeg)
 
 ### Dashboard Page 04
 
-![Dashboard Page 04](screenshots/dashboard-04.png)
+![Dashboard Page 04](screenshots/dashboard-04.jpeg)
 
 ### Dashboard Page 05
 
-![Dashboard Page 05](screenshots/dashboard-05.png)
+![Dashboard Page 05](screenshots/dashboard-05.jpeg)
 
 ### Dashboard Page 06
 
-![Dashboard Page 06](screenshots/dashboard-06.png)
+![Dashboard Page 06](screenshots/dashboard-06.jpeg)
 
 ### Dashboard Page 07
 
-![Dashboard Page 07](screenshots/dashboard-07.png)
+![Dashboard Page 07](screenshots/dashboard-07.jpeg)
 
 ### Dashboard Page 08
 
-![Dashboard Page 08](screenshots/dashboard-08.png)
+![Dashboard Page 08](screenshots/dashboard-08.jpeg)
 
 ### Dashboard Page 09
 
-![Dashboard Page 09](screenshots/dashboard-09.png)
+![Dashboard Page 09](screenshots/dashboard-09.jpeg)
 
 ### Dashboard Page 10
 
-![Dashboard Page 10](screenshots/dashboard-10.png)
+![Dashboard Page 10](screenshots/dashboard-10.jpeg)
 
 ## Project Structure
 
