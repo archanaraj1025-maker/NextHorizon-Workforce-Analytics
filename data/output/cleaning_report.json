@@ -1,0 +1,100 @@
+{
+    "project": "CareerPulse AI",
+    "cleaned_at": "2026-10-18T13:50:32",
+    "source_file": "data\\raw\\jobs_source.xlsx",
+    "output_file": "data\\processed\\jobs_cleaned.csv",
+    "original_rows": 97929,
+    "duplicate_rows_removed": 247,
+    "cleaned_rows": 97682,
+    "rows_removed_total": 247,
+    "total_columns": 17,
+    "columns": [
+        "title",
+        "job_id",
+        "currency",
+        "job_uploaded",
+        "company_name",
+        "tags_and_skills",
+        "experience",
+        "salary",
+        "location",
+        "company_id",
+        "reviews_count",
+        "aggregate_rating",
+        "job_description",
+        "minimum_salary",
+        "maximum_salary",
+        "minimum_experience",
+        "maximum_experience"
+    ],
+    "missing_values_before": {
+        "title": 0,
+        "job_id": 0,
+        "currency": 0,
+        "job_uploaded": 0,
+        "company_name": 4,
+        "tags_and_skills": 571,
+        "experience": 2105,
+        "salary": 0,
+        "location": 0,
+        "company_id": 0,
+        "reviews_count": 35252,
+        "aggregate_rating": 35252,
+        "job_description": 0,
+        "minimum_salary": 571,
+        "maximum_salary": 571,
+        "minimum_experience": 571,
+        "maximum_experience": 571
+    },
+    "missing_values_after": {
+        "title": 0,
+        "job_id": 0,
+        "currency": 0,
+        "job_uploaded": 0,
+        "company_name": 4,
+        "tags_and_skills": 571,
+        "experience": 2102,
+        "salary": 0,
+        "location": 0,
+        "company_id": 0,
+        "reviews_count": 35165,
+        "aggregate_rating": 35165,
+        "job_description": 0,
+        "minimum_salary": 571,
+        "maximum_salary": 571,
+        "minimum_experience": 571,
+        "maximum_experience": 571
+    },
+    "numeric_conversion": {
+        "reviews_count": {
+            "valid_values_before": 62517,
+            "valid_values_after": 62517,
+            "new_missing_values": -87
+        },
+        "aggregate_rating": {
+            "valid_values_before": 62517,
+            "valid_values_after": 62517,
+            "new_missing_values": -87
+        },
+        "minimum_salary": {
+            "valid_values_before": 97111,
+            "valid_values_after": 97111,
+            "new_missing_values": 0
+        },
+        "maximum_salary": {
+            "valid_values_before": 97111,
+            "valid_values_after": 97111,
+            "new_missing_values": 0
+        },
+        "minimum_experience": {
+            "valid_values_before": 97111,
+            "valid_values_after": 97111,
+            "new_missing_values": 0
+        },
+        "maximum_experience": {
+            "valid_values_before": 97111,
+            "valid_values_after": 97111,
+            "new_missing_values": 0
+        }
+    }
+}

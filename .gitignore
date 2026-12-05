@@ -1,0 +1,48 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Virtual environments
+.venv/
+venv/
+airflow-venv/
+ai-job-market-venv/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+.aws/
+*credentials*
+*secret*
+
+# Airflow
+airflow/logs/
+airflow.db/
+
+# Temporary files
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large datasets
+data/raw/
+
+# Large Excel datasets
+data/*.xlsx
+
+# Personal test profile
+config/user_profile.json
+
+# Large processed datasets
+data/processed/jobs_cleaned.csv
+data/processed/jobs_parquet/
+
+# Keep small validation reports
+!data/output/
+!data/output/*.json
