@@ -39,7 +39,7 @@ from src.s3_live_jobs import load_live_jobs_from_s3
 # ==================================================
 
 st.set_page_config(
-    page_title="AI Job Market Intelligence",
+    page_title="NextHorizon Workforce Analytics",
     page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -128,7 +128,7 @@ hr {
 # 5. APPLICATION HEADER
 # ==================================================
 
-st.title("📊 AI Job Market Intelligence")
+st.title("📊 NextHorizon Workforce Analytics")
 
 st.subheader(
     "AI-Powered Job Recommendation & Career Guidance"
@@ -152,7 +152,7 @@ st.divider()
 
 with st.sidebar:
 
-    st.title("🚀 AI Career Assistant")
+    st.title("🚀 NextHorizon Career Assistant")
 
     st.write(
         "Your personalized job market and career intelligence platform."
@@ -172,7 +172,7 @@ with st.sidebar:
 
     st.divider()
 
-    st.caption("AI Job Market Intelligence")
+    st.caption("NextHorizon Workforce Analytics")
 
 
 # ==================================================
@@ -1199,7 +1199,7 @@ if "results" in st.session_state:
     st.divider()
 
     st.caption(
-        "AI Job Market Intelligence | "
+        "NextHorizon Workforce Analytics | "
         "Python | Machine Learning | SQL | "
         "AWS | Apache Airflow | Streamlit"
     )
