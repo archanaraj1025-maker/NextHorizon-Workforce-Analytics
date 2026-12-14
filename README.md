@@ -106,7 +106,7 @@ Tables include:
 
 ## Power BI Dashboard
 
-The interactive dashboard contains 10 pages:
+The interactive dashboard contains 11 pages:
 
 1. Home / Landing Page
 2. Market Overview
@@ -118,10 +118,15 @@ The interactive dashboard contains 10 pages:
 8. AI Job Recommendation
 9. Skill Gap
 10. Career Roadmap
+11. Live Analytics
+
+### Download Power BI Dashboard
+
+[Download NextHorizon Workforce Analytics PBIX](powerbi/NextHorizon_Workforce_Analytics.pbix)
 
 ## Dashboard Screenshots
 
-The following images showcase the 10 pages of the interactive Power BI dashboard.
+The following images showcase all 11 pages of the interactive Power BI dashboard.
 
 ### Dashboard Page 01
 
@@ -163,70 +168,70 @@ The following images showcase the 10 pages of the interactive Power BI dashboard
 
 ![Dashboard Page 10](screenshots/dashboard-10.jpeg)
 
+### Dashboard Page 11
+
+![Dashboard Page 11](screenshots/dashboard-11.jpeg)
+
 ## Project Structure
 
 ```text
-AI-Job-Market-Intelligence/
+NextHorizon_Workforce_Analytics/
 │
-├── config/
-├── data/
-│   └── output/
-├── outputs/
-│   ├── job_recommendations.csv
-│   ├── skill_gap.csv
-│   └── career_roadmap.csv
-│
-├── src/
-│   ├── cleaning/
-│   │   └── clean_jobs.py
-│   ├── ingestion/
-│   │   └── validate_source.py
-│   ├── processing/
-│   ├── job_matching.py
-│   ├── skill_gap_analysis.py
+├── airflow/                  # Airflow DAGs and workflow automation
+├── app/                      # Streamlit web application
+├── config/                   # Candidate profile configuration
+├── data/                     # Input and processed datasets
+├── outputs/                  # AI/ML generated CSV reports
+├── powerbi/                  # Power BI dashboard file
+├── screenshots/              # 11 dashboard screenshots
+├── spark/                    # Spark processing resources
+├── sql/                      # SQL queries
+├── src/                      # Core Python source modules
+│   ├── adzuna_api.py
 │   ├── career_roadmap.py
+│   ├── clean_live_jobs.py
+│   ├── fetch_live_jobs.py
 │   ├── job_market_analysis.py
-│   └── run_ai_pipeline.py
+│   ├── job_matching.py
+│   ├── live_job_matching.py
+│   ├── live_pyspark_processing.py
+│   ├── run_ai_pipeline.py
+│   ├── s3_live_jobs.py
+│   └── skill_gap_analysis.py
 │
+├── tests/                    # Project tests
 ├── analysis.py
 ├── pyspark_s3.py
+├── requirements.txt
+├── README.md
 └── .gitignore
 ```
 
-## How to Run the AI/ML Pipeline
+## Installation and Setup
 
-Clone the repository:
+### 1. Clone the Repository
 
-```bash
-git clone https://github.com/archanaraj1025-maker/AI-Job-Market-Intelligence.git
-cd AI-Job-Market-Intelligence
-```
+Clone the repository using `git clone https://github.com/archanaraj1025-maker/NextHorizon-Workforce-Analytics.git` and open the project folder `NextHorizon_Workforce_Analytics`.
 
-Create a virtual environment:
+### 2. Create and Activate Virtual Environment
 
-```bash
-python -m venv .venv
-```
+Run `python3 -m venv .venv` and then `source .venv/bin/activate`.
 
-Activate it on Linux:
+### 3. Install Dependencies
 
-```bash
-source .venv/bin/activate
-```
+Run `pip install -r requirements.txt`.
 
-Install dependencies:
+## Running the Streamlit Application
 
-```bash
-pip install pandas numpy scikit-learn
-```
+Run `streamlit run app/app.py` to start the application.
 
-Run the AI/ML pipeline:
+## Running the AI/ML Pipeline
 
-```bash
-python src/run_ai_pipeline.py
-```
+Run `python src/run_ai_pipeline.py` to execute the AI/ML pipeline. Generated reports are saved in the `outputs/` directory.
 
-The generated CSV files are saved in the `outputs/` directory.
+## Live Job Analytics
+
+The project integrates live job data using the Adzuna API, including live job matching and recommendations. Configure API credentials in a local `.env` file. Never upload API keys or credentials to GitHub.
 
 ## Future Enhancements
 
