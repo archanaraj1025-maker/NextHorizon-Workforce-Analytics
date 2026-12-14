@@ -1,10 +1,10 @@
-# AI Job Market Intelligence
+# NextHorizon Workforce Analytics
 
 An end-to-end job market analytics and AI-powered career intelligence project built using Python, SQL, PySpark, AWS, Apache Airflow, Amazon Athena, and Power BI.
 
 ## Project Overview
 
-AI Job Market Intelligence analyzes job market data to identify hiring trends, in-demand skills, salary patterns, and career opportunities. It also provides job recommendations, skill gap analysis, and a structured learning roadmap.
+NextHorizon Workforce Analytics analyzes job market data to identify hiring trends, in-demand skills, salary patterns, and career opportunities. It also provides job recommendations, skill gap analysis, and a structured learning roadmap.
 
 The project uses a dataset containing approximately 50,000 job records.
 

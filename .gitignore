@@ -10,13 +10,15 @@ venv/
 airflow-venv/
 ai-job-market-venv/
 
-# Environment variables and credentials
+# Secrets and credentials
 .env
 .env.*
 !.env.example
 .aws/
 *credentials*
 *secret*
+*.pem
+*.key
 
 # Airflow
 airflow/logs/
@@ -30,19 +32,32 @@ Thumbs.db
 # Jupyter
 .ipynb_checkpoints/
 
-# Large datasets
+# Local datasets
 data/raw/
-
-# Large Excel datasets
+data/live/
+data/powerbi/
 data/*.xlsx
-
-# Personal test profile
-config/user_profile.json
-
-# Large processed datasets
 data/processed/jobs_cleaned.csv
 data/processed/jobs_parquet/
 
-# Keep small validation reports
-!data/output/
-!data/output/*.json
+# Personal configuration
+config/user_profile.json
+
+# Backups
+backups/
+*_backup.py
+*_before_cleanup.py
+*_before_ui.py
+
+# Generated reports
+outputs/*.csv
+
+# Local backup
+.gitignore.backup
+
+
+# Streamlit app backups
+app/*backup*.py
+
+# Full local environment snapshot
+requirements_full.txt

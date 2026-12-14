@@ -1,6 +1,9 @@
-Skill,Priority,Duration,Learning_Topics,Jobs_Requiring_Skill
-Advanced Excel,1,1 week,"Pivot Tables, XLOOKUP, dashboards",2
-Power Query,2,1 week,"Data cleaning, transformation, ETL",1
-Tableau,3,2 weeks,"Charts, calculated fields, dashboards",4
-Business Analysis,5,1 week,"Business KPIs, requirements, insights",2
-Business Intelligence,6,1 week,"Data modeling, reporting, KPIs",1
+Skill,Priority,Duration,Learning_Topics,Jobs_Requiring_Skill,Preferred_Role
+Advanced Excel,1,1 week,"Pivot Tables, XLOOKUP, dashboards",2,Data analyst
+Power Query,2,1 week,"Data cleaning, transformation, ETL",1,Data analyst
+Tableau,3,2 weeks,"Charts, calculated fields, dashboards",4,Data analyst
+Mysql,4,2 weeks,"Joins, subqueries, window functions",1,Data analyst
+Business Analysis,5,1 week,"Business KPIs, requirements, insights",2,Data analyst
+Business Intelligence,6,1 week,"Data modeling, reporting, KPIs",1,Data analyst
+Data Visualization,7,1 week,"Charts, storytelling, dashboard design",1,Data analyst
+Dax,8,1 week,"Measures, calculated columns, filter context",1,Data analyst

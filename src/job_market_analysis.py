@@ -33,7 +33,7 @@ print("AWS credentials loaded successfully.")
 
 spark = (
     SparkSession.builder
-    .appName("AI_Job_Market_Intelligence")
+    .appName("NextHorizon_Workforce_Analytics")
     .config(
         "spark.jars.packages",
         "org.apache.hadoop:hadoop-aws:3.5.0"
