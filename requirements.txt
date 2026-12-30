@@ -6,3 +6,7 @@ boto3==1.44.21
 python-dotenv==1.2.4
 requests==2.34.2
 streamlit==1.68.0
+fastapi
+uvicorn
+pytest
+httpx
