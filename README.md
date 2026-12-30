@@ -1,112 +1,87 @@
-# NextHorizon Workforce Analytics
+﻿# NextHorizon Workforce Analytics
 
-An end-to-end job market analytics and AI-powered career intelligence project built using Python, SQL, PySpark, AWS, Apache Airflow, Amazon Athena, and Power BI.
+### AI-Powered Job Recommendation & Career Guidance
+
+An end-to-end workforce analytics and career intelligence platform that combines live job-market data, machine learning-based job recommendations, skill-gap analysis, personalized career roadmaps, and engineering student guidance.
+
+**Explore live opportunities, understand your skill gaps, and plan your career with data-driven insights.**
+
+<p align="center">
+
+  **[Live Dashboard](https://nexthorizon-workforce-analytics-hkc5uasuf9kaqnxshwfnhi.streamlit.app/)**
+  |
+  **[FastAPI Backend](https://nexthorizon-workforce-api.onrender.com/)**
+  |
+  **[Swagger API Docs](https://nexthorizon-workforce-api.onrender.com/docs)**
+
+</p>
+
+---
 
 ## Project Overview
 
-NextHorizon Workforce Analytics analyzes job market data to identify hiring trends, in-demand skills, salary patterns, and career opportunities. It also provides job recommendations, skill gap analysis, and a structured learning roadmap.
+NextHorizon Workforce Analytics is a career intelligence platform designed to connect job-market insights with personalized career development.
 
-The project uses a dataset containing approximately 50,000 job records.
+It processes historical and live job postings to identify hiring trends, demanded skills, job roles, salary insights, and employment opportunities.
 
-## Project Objectives
+The platform combines data engineering, cloud storage, machine learning, REST APIs, and interactive dashboards to provide practical career guidance.
 
-- Analyze job market trends and hiring patterns.
-- Identify the most demanded skills and technologies.
-- Explore salary and experience distributions.
-- Generate job recommendations based on user skills.
-- Identify missing skills for a preferred career role.
-- Create a prioritized career learning roadmap.
-- Automate AI/ML pipeline execution and AWS S3 uploads.
-- Visualize insights through an interactive Power BI dashboard.
+## Key Features
 
-## Technology Stack
+### 1. Live Job Market
 
-| Category | Technologies |
-|---|---|
-| Programming | Python |
-| Data Analysis | Pandas, NumPy |
-| Machine Learning | Scikit-learn, TF-IDF, Cosine Similarity |
-| Big Data Processing | PySpark |
-| Cloud Storage | AWS S3 |
-| Workflow Automation | Apache Airflow |
-| Query Engine | Amazon Athena |
-| Database Querying | SQL |
-| Visualization | Power BI |
-| Version Control | Git, GitHub |
+- Fetch current job listings using the Adzuna API.
+- Search jobs by keyword and location.
+- Explore live job opportunities.
+- View job information and search results.
 
-## Project Architecture
+### 2. Live AI Job Recommendations
 
-1. **Data Source:** Job market dataset containing approximately 50,000 records.
-2. **Data Cleaning and Validation:** Python and Pandas for data preparation and validation.
-3. **Data Processing:** PySpark for distributed data processing and Parquet generation.
-4. **Cloud Storage:** AWS S3 for storing datasets and generated outputs.
-5. **Workflow Automation:** Apache Airflow orchestrates the AI/ML pipeline and S3 uploads.
-6. **AI/ML Intelligence:** Job matching, skill gap analysis, and career roadmap generation.
-7. **Data Querying:** Amazon Athena queries structured data stored in S3.
-8. **Visualization:** Power BI dashboard presents market and career insights.
+- Generate recommendations from live Adzuna job listings.
+- Generate recommendations using the latest jobs available through AWS S3.
+- Match candidate skills with job requirements.
+- Identify missing and relevant skills.
+- Generate personalized career roadmaps.
 
-## AI/ML Features
+### 3. AI Workforce Assistant
 
-### 1. AI-Based Job Recommendation
+Integrated FastAPI-powered assistant that supports:
 
-- Uses user skills and preferred job role.
-- Calculates skill matching scores.
-- Uses TF-IDF and text similarity for job-description matching.
-- Generates ranked job recommendations.
+- Job-market questions and analytics.
+- In-demand skills and job-role insights.
+- Location and salary-related queries.
+- Engineering student career guidance.
+- Branch-specific learning roadmaps.
+- Project suggestions and career preparation milestones.
 
-Output: `outputs/job_recommendations.csv`
+Student guidance supports engineering branches including ECE, CSE/IT, Electrical, Mechanical, Civil, and AI/Data Science.
 
-### 2. Skill Gap Analysis
+### 4. Candidate Profile
 
-- Compares user skills with job market requirements.
-- Identifies missing or in-demand skills.
-- Produces a skill gap report.
+- Enter technical skills.
+- Select a preferred job role.
+- Generate personalized job recommendations.
+- Analyze skill gaps.
+- Explore a career development roadmap.
+- Filter recommendations by company, location, and experience.
 
-Output: `outputs/skill_gap.csv`
+### 5. Skill Gap Analysis
 
-### 3. Career Roadmap
+- Compare existing skills with job requirements.
+- Identify missing skills.
+- Highlight relevant skills for a target role.
+- Generate a structured skill-gap report.
 
-- Selects relevant missing skills.
-- Assigns learning priorities.
-- Provides suggested learning duration and topics.
+### 6. Career Roadmap
 
-Output: `outputs/career_roadmap.csv`
+- Identify priority skills.
+- Organize learning recommendations.
+- Generate structured career-development steps.
+- Support technical preparation and project planning.
 
-The roadmap currently uses a predefined learning map for Data Analyst roles.
+### 7. Power BI Dashboard
 
-## Apache Airflow Automation
-
-The Airflow DAG is named `ai_job_market_intelligence`.
-
-It contains two tasks:
-
-1. `run_ai_pipeline` – executes the three AI/ML modules.
-2. `upload_outputs_to_s3` – uploads the generated CSV files to AWS S3.
-
-The workflow is manually triggered using `schedule=None`.
-
-## AWS and Amazon Athena
-
-AWS S3 stores processed data and AI/ML outputs.
-
-Amazon Athena is used to query job market analytics and AI/ML output tables.
-
-Athena database: `careerpulse_db`
-
-Tables include:
-- demanded_skills
-- experience_distribution
-- salary_by_role
-- top_companies
-- top_job_titles
-- top_locations
-- job_recommendations
-- skill_gap
-- career_roadmap
-
-## Power BI Dashboard
-
-The interactive dashboard contains 11 pages:
+The Power BI report contains 11 pages:
 
 1. Home / Landing Page
 2. Market Overview
@@ -120,235 +95,397 @@ The interactive dashboard contains 11 pages:
 10. Career Roadmap
 11. Live Analytics
 
-### Download Power BI Dashboard
+---
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Data Analysis | Pandas, NumPy |
+| Machine Learning | Scikit-learn, TF-IDF, Cosine Similarity |
+| Big Data | PySpark |
+| Database & Querying | SQL, Amazon Athena |
+| Cloud Storage | AWS S3 |
+| Workflow Automation | Apache Airflow |
+| Backend API | FastAPI |
+| API Server | Uvicorn |
+| Frontend Dashboard | Streamlit |
+| Data Visualization | Plotly, Power BI |
+| Live Job Data | Adzuna API |
+| Version Control | Git, GitHub |
+| Deployment | Streamlit Community Cloud, Render |
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Historical Job Dataset] --> B[Data Cleaning and Validation]
+    B --> C[Python and Pandas Processing]
+    C --> D[PySpark Processing]
+    D --> E[Processed CSV and Parquet]
+    E --> F[AWS S3 Storage]
+    F --> G[Amazon Athena]
+    G --> H[Job Market Analytics]
+
+    I[Adzuna Live Job API] --> J[Live Job Processing]
+    J --> K[Live Job Recommendations]
+
+    L[Apache Airflow] --> C
+    L --> F
+
+    H --> M[Machine Learning and Career Intelligence]
+    K --> M
+
+    M --> N[Job Recommendations]
+    M --> O[Skill Gap Analysis]
+    M --> P[Career Roadmaps]
+
+    Q[FastAPI Backend] --> R[AI Workforce Assistant]
+    M --> Q
+
+    N --> S[Streamlit Dashboard]
+    O --> S
+    P --> S
+    R --> S
+
+    H --> T[Power BI Dashboard]
+```
+
+---
+
+## AI and Recommendation Methodology
+
+The platform combines data processing and machine-learning techniques to generate career insights.
+
+### Job Recommendation
+
+- Skill-based matching.
+- Preferred-role relevance.
+- TF-IDF text representation.
+- Cosine similarity for textual matching.
+- Ranked job recommendations.
+
+### Skill Gap Analysis
+
+- Extract relevant job skills.
+- Compare candidate skills with job requirements.
+- Identify missing skills.
+- Generate a structured skill-gap report.
+
+### Career Roadmap
+
+- Prioritize relevant missing skills.
+- Generate learning recommendations.
+- Organize career-development milestones.
+
+### AI Workforce Assistant
+
+The current assistant uses deterministic, rule-based question routing and structured student-guidance logic through FastAPI. Candidate matching uses the existing machine-learning and text-similarity workflow.
+
+**Implementation note:** The assistant is not currently an LLM-based generative chatbot.
+
+---
+
+## FastAPI Backend
+
+The FastAPI backend exposes workforce analytics and career guidance functionality through REST endpoints.
+
+**Live API:**
+https://nexthorizon-workforce-api.onrender.com/
+
+**Interactive API Documentation:**
+https://nexthorizon-workforce-api.onrender.com/docs
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | API welcome information |
+| GET | `/health` | API and dataset health |
+| POST | `/api/ask` | Workforce and student-guidance queries |
+| GET | `/api/skills` | In-demand skills |
+| GET | `/api/locations` | Job locations |
+| GET | `/api/roles` | Job roles |
+| GET | `/api/salary` | Salary insights |
+| GET | `/api/recommendations` | Default-profile recommendations |
+| GET | `/api/skill-gap` | Default-profile skill gaps |
+| GET | `/api/career-roadmap` | Default-profile roadmap |
+| POST | `/api/candidate-analysis` | Personalized candidate analysis |
+| GET | `/api/cache-info` | Cache information |
+
+### Example API Request
+
+```json
+{
+  "question": "Create a learning roadmap for an ECE second-year student."
+}
+```
+
+### Example Health Check
+
+```json
+{
+  "status": "healthy",
+  "dataset_loaded": true,
+  "total_jobs": 97682
+}
+```
+
+The health response reflects the deployed API verification at the time of documentation and may change with future dataset updates.
+
+---
+
+## AWS and Apache Airflow
+
+The project includes a data pipeline that integrates:
+
+- Python-based data preparation.
+- PySpark processing.
+- AWS S3 storage.
+- Apache Airflow workflow orchestration.
+- Amazon Athena SQL querying.
+
+Processed datasets and generated outputs are organized for analytics and recommendation workflows.
+
+**Athena database:** `careerpulse_db`
+
+---
+
+## Power BI Dashboard
+
+The project includes an interactive Power BI report with 11 dashboard pages.
+
+### Download Dashboard
 
 [Download NextHorizon Workforce Analytics PBIX](powerbi/NextHorizon_Workforce_Analytics.pbix)
 
-## Dashboard Screenshots
+### Dashboard Screenshots
 
-The following images showcase all 11 pages of the interactive Power BI dashboard.
+| Dashboard | Preview |
+|---|---|
+| Page 01 | ![Dashboard 01](screenshots/dashboard-01.jpeg) |
+| Page 02 | ![Dashboard 02](screenshots/dashboard-02.jpeg) |
+| Page 03 | ![Dashboard 03](screenshots/dashboard-03.jpeg) |
+| Page 04 | ![Dashboard 04](screenshots/dashboard-04.jpeg) |
+| Page 05 | ![Dashboard 05](screenshots/dashboard-05.jpeg) |
+| Page 06 | ![Dashboard 06](screenshots/dashboard-06.jpeg) |
+| Page 07 | ![Dashboard 07](screenshots/dashboard-07.jpeg) |
+| Page 08 | ![Dashboard 08](screenshots/dashboard-08.jpeg) |
+| Page 09 | ![Dashboard 09](screenshots/dashboard-09.jpeg) |
+| Page 10 | ![Dashboard 10](screenshots/dashboard-10.jpeg) |
+| Page 11 | ![Dashboard 11](screenshots/dashboard-11.jpeg) |
 
-### Dashboard Page 01
-
-![Dashboard Page 01](screenshots/dashboard-01.jpeg)
-
-### Dashboard Page 02
-
-![Dashboard Page 02](screenshots/dashboard-02.jpeg)
-
-### Dashboard Page 03
-
-![Dashboard Page 03](screenshots/dashboard-03.jpeg)
-
-### Dashboard Page 04
-
-![Dashboard Page 04](screenshots/dashboard-04.jpeg)
-
-### Dashboard Page 05
-
-![Dashboard Page 05](screenshots/dashboard-05.jpeg)
-
-### Dashboard Page 06
-
-![Dashboard Page 06](screenshots/dashboard-06.jpeg)
-
-### Dashboard Page 07
-
-![Dashboard Page 07](screenshots/dashboard-07.jpeg)
-
-### Dashboard Page 08
-
-![Dashboard Page 08](screenshots/dashboard-08.jpeg)
-
-### Dashboard Page 09
-
-![Dashboard Page 09](screenshots/dashboard-09.jpeg)
-
-### Dashboard Page 10
-
-![Dashboard Page 10](screenshots/dashboard-10.jpeg)
-
-### Dashboard Page 11
-
-![Dashboard Page 11](screenshots/dashboard-11.jpeg)
+---
 
 ## Project Structure
 
 ```text
 NextHorizon_Workforce_Analytics/
-│
-├── airflow/                  # Airflow DAGs and workflow automation
-├── app/                      # Streamlit web application
-├── config/                   # Candidate profile configuration
-├── data/                     # Input and processed datasets
-├── outputs/                  # AI/ML generated CSV reports
-├── powerbi/                  # Power BI dashboard file
-├── screenshots/              # 11 dashboard screenshots
-├── spark/                    # Spark processing resources
-├── sql/                      # SQL queries
-├── src/                      # Core Python source modules
-│   ├── adzuna_api.py
-│   ├── career_roadmap.py
-│   ├── clean_live_jobs.py
-│   ├── fetch_live_jobs.py
-│   ├── job_market_analysis.py
-│   ├── job_matching.py
-│   ├── live_job_matching.py
-│   ├── live_pyspark_processing.py
-│   ├── run_ai_pipeline.py
-│   ├── s3_live_jobs.py
-│   └── skill_gap_analysis.py
-│
-├── tests/                    # Project tests
-├── analysis.py
-├── pyspark_s3.py
-├── requirements.txt
-├── README.md
-└── .gitignore
+â”‚
+â”œâ”€â”€ agent/
+â”‚   â””â”€â”€ workforce_agent.py
+â”‚
+â”œâ”€â”€ airflow/
+â”‚   â””â”€â”€ Airflow DAGs
+â”‚
+â”œâ”€â”€ api/
+â”‚   â””â”€â”€ main.py
+â”‚
+â”œâ”€â”€ app/
+â”‚   â”œâ”€â”€ app.py
+â”‚   â”œâ”€â”€ requirements.txt
+â”‚   â”œâ”€â”€ components/
+â”‚   â””â”€â”€ utils/
+â”‚
+â”œâ”€â”€ config/
+â”‚   â””â”€â”€ user_profile.json
+â”‚
+â”œâ”€â”€ data/
+â”‚   â”œâ”€â”€ raw/
+â”‚   â”œâ”€â”€ processed/
+â”‚   â”œâ”€â”€ live/
+â”‚   â”œâ”€â”€ output/
+â”‚   â””â”€â”€ powerbi/
+â”‚
+â”œâ”€â”€ outputs/
+â”‚   â”œâ”€â”€ job_recommendations.csv
+â”‚   â”œâ”€â”€ skill_gap.csv
+â”‚   â””â”€â”€ career_roadmap.csv
+â”‚
+â”œâ”€â”€ powerbi/
+â”‚   â””â”€â”€ NextHorizon_Workforce_Analytics.pbix
+â”‚
+â”œâ”€â”€ screenshots/
+â”‚   â””â”€â”€ dashboard screenshots
+â”‚
+â”œâ”€â”€ spark/
+â”œâ”€â”€ sql/
+â”‚
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ adzuna_api.py
+â”‚   â”œâ”€â”€ career_roadmap.py
+â”‚   â”œâ”€â”€ clean_live_jobs.py
+â”‚   â”œâ”€â”€ fetch_live_jobs.py
+â”‚   â”œâ”€â”€ job_market_analysis.py
+â”‚   â”œâ”€â”€ job_matching.py
+â”‚   â”œâ”€â”€ live_job_matching.py
+â”‚   â”œâ”€â”€ live_pyspark_processing.py
+â”‚   â”œâ”€â”€ run_ai_pipeline.py
+â”‚   â”œâ”€â”€ s3_live_jobs.py
+â”‚   â””â”€â”€ skill_gap_analysis.py
+â”‚
+â”œâ”€â”€ tests/
+â”‚
+â”œâ”€â”€ render.yaml
+â”œâ”€â”€ requirements.txt
+â”œâ”€â”€ requirements-agent.txt
+â”œâ”€â”€ requirements-cloud.txt
+â”œâ”€â”€ README.md
+â””â”€â”€ .gitignore
 ```
-
-## Installation and Setup
-
-### 1. Clone the Repository
-
-Clone the repository using `git clone https://github.com/archanaraj1025-maker/NextHorizon-Workforce-Analytics.git` and open the project folder `NextHorizon_Workforce_Analytics`.
-
-### 2. Create and Activate Virtual Environment
-
-Run `python3 -m venv .venv` and then `source .venv/bin/activate`.
-
-### 3. Install Dependencies
-
-Run `pip install -r requirements.txt`.
-
-## Running the Streamlit Application
-
-Run `streamlit run app/app.py` to start the application.
-
-## Running the AI/ML Pipeline
-
-Run `python src/run_ai_pipeline.py` to execute the AI/ML pipeline. Generated reports are saved in the `outputs/` directory.
-
-## Live Job Analytics
-
-The project integrates live job data using the Adzuna API, including live job matching and recommendations. Configure API credentials in a local `.env` file. Never upload API keys or credentials to GitHub.
-
-## Future Enhancements
-
-- Integrate additional live job data sources.
-- Expand job recommendations to more career roles.
-- Develop more advanced recommendation models.
-- Enhance automated reporting and dashboard integration.
-
-## Author
-
-**Archana**
-
-GitHub: https://github.com/archanaraj1025-maker
 
 ---
 
-*This project was developed as a portfolio project to demonstrate data engineering, cloud integration, machine learning, workflow automation, and business intelligence skills.*
+## Installation and Local Setup
 
+### 1. Clone the Repository
 
-## AI Workforce Agent API
+```bash
+git clone https://github.com/archanaraj1025-maker/NextHorizon-Workforce-Analytics.git
 
-The repository also includes a FastAPI service that exposes the existing job-market analytics and candidate-analysis workflows over HTTP.
+cd NextHorizon_Workforce_Analytics
+```
 
-### Current capabilities
+### 2. Create Virtual Environment
 
-- Job-market question answering through the project's rule/keyword-based analytics router.
-- Top demanded skills, locations, and job roles.
-- Salary summaries grouped by currency.
-- Candidate job recommendations using the existing TF-IDF, text-similarity, skill-overlap, and role-relevance workflow.
-- Skill-gap analysis and a generated career roadmap.
-- Cached analytics and candidate-analysis results.
+**Windows PowerShell:**
 
-> **Implementation note:** The current `answer_query()` agent is a deterministic, keyword-routed analytics component. It is not an LLM-based conversational model. Candidate matching uses the project's existing machine-learning/text-similarity implementation.
-
-### API endpoints
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/` | API welcome message and documentation path |
-| GET | `/health` | Dataset health and loaded record count |
-| POST | `/api/ask` | Ask a job-market analytics question |
-| GET | `/api/skills` | Top demanded skills |
-| GET | `/api/locations` | Top job locations |
-| GET | `/api/roles` | Top job roles |
-| GET | `/api/salary` | Salary summary by currency |
-| GET | `/api/recommendations` | Recommendations from the configured default profile |
-| GET | `/api/skill-gap` | Skill-gap report for the default profile |
-| GET | `/api/career-roadmap` | Career roadmap for the default profile |
-| POST | `/api/candidate-analysis` | Personalized recommendations, skill gaps, and roadmap |
-| GET | `/api/cache-info` | Cache statistics |
-
-### Run the API locally (Windows)
-
-From the repository root:
-
-```cmd
+```powershell
 py -3.11 -m venv .venv
-.venv\Scripts\activate
+
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install Dependencies
+
+For the main analytics project:
+
+```bash
 python -m pip install --upgrade pip
+
+pip install -r requirements.txt
+```
+
+For the FastAPI backend:
+
+```bash
 pip install -r requirements-agent.txt
-python -m uvicorn api.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+### 4. Configure Environment Variables
+
+Create a local `.env` file or configure the required environment variables for your services.
+
+Never commit API keys, AWS credentials, or other secrets to GitHub.
+
+### 5. Run Streamlit Dashboard
+
+```bash
+python -m streamlit run app/app.py
 ```
 
 Open:
-- API root: `http://127.0.0.1:8000/`
-- Health: `http://127.0.0.1:8000/health`
-- Interactive Swagger docs: `http://127.0.0.1:8000/docs`
 
-### Example API requests
+`http://localhost:8501`
 
-Ask the workforce analytics agent:
+### 6. Run FastAPI Backend
 
-```bash
-curl -X POST "http://127.0.0.1:8000/api/ask" \
-  -H "Content-Type: application/json" \
-  -d "{\"question\":\"What are the top 5 skills?\"}"
-```
-
-Run personalized candidate analysis:
+Open another terminal from the project root:
 
 ```bash
-curl -X POST "http://127.0.0.1:8000/api/candidate-analysis" \
-  -H "Content-Type: application/json" \
-  -d "{\"skills\":[\"python\",\"sql\",\"excel\",\"power bi\"],\"preferred_role\":\"Data Analyst\"}"
+python -m uvicorn api.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-### Deploy the API on Render
+Open:
 
-A `render.yaml` Blueprint is included at the repository root. To deploy:
+- API: http://127.0.0.1:8000/
+- Health: http://127.0.0.1:8000/health
+- Swagger: http://127.0.0.1:8000/docs
 
-1. Push the repository to GitHub.
-2. Sign in to Render and choose **New → Blueprint**.
-3. Connect `archanaraj1025-maker/NextHorizon-Workforce-Analytics`.
-4. Review the service settings from `render.yaml` and create the service.
-5. After deployment, open the generated service URL and verify `/health` and `/docs`.
+### 7. Connect Streamlit to Local API
 
-The API reads `data/processed/jobs_cleaned.csv` from the repository. Keep that file available in the deployed build. The current dataset is approximately 84 MB uncompressed, so confirm that the selected hosting plan supports the repository checkout and runtime memory requirements.
+In the same PowerShell session where Streamlit is started:
 
-No API secrets are required by the current offline analytics endpoints. Do not add AWS or Adzuna credentials to source code; configure any required credentials as host environment variables.
+```powershell
+$env:NEXTHORIZON_API_URL = "http://127.0.0.1:8000"
 
-### API deployment status
-
-The API has been tested locally. A public Render URL should only be added here after a successful deployment and external `/health` check.
-
-## Existing Streamlit dashboard
-
-The original Streamlit application remains in `app/app.py` and is run independently:
-
-```cmd
-streamlit run app/app.py
+python -m streamlit run app/app.py
 ```
 
-The FastAPI service is a separate backend process. The existing Streamlit app does not need to be replaced to deploy the API. Any future dashboard-to-API integration should be added as a separate, tested change so the current Adzuna, AWS S3, and recommendation workflows remain intact.
+Without this variable, the application uses its configured default API URL.
 
-## Repository maintenance notes
+### 8. Run the Data Pipeline
 
-- Keep `.env`, AWS credentials, private keys, and local user profiles out of Git.
-- The API service uses `requirements-agent.txt`; the Streamlit deployment uses `app/requirements.txt`.
-- The broader data-engineering and analytics environment uses the root `requirements.txt`.
-- The API's `/api/ask` endpoint currently routes supported questions using deterministic keyword matching; describe it accurately rather than claiming a generative LLM integration.
+```bash
+python src/run_ai_pipeline.py
+```
+
+Generated reports are saved in the `outputs/` directory.
+
+---
+
+## Deployment
+
+### Streamlit Community Cloud
+
+The Streamlit dashboard is deployed using the GitHub repository.
+
+**Live Application:**
+
+https://nexthorizon-workforce-analytics-hkc5uasuf9kaqnxshwfnhi.streamlit.app/
+
+### Render
+
+The FastAPI backend is deployed on Render.
+
+**Live API:**
+
+https://nexthorizon-workforce-api.onrender.com/
+
+**Swagger Documentation:**
+
+https://nexthorizon-workforce-api.onrender.com/docs
+
+**Health Check:**
+
+https://nexthorizon-workforce-api.onrender.com/health
+
+The API deployment has been externally tested, including its health endpoint and engineering student-guidance response.
+
+---
+
+## Future Enhancements
+
+- Expand live job sources and market coverage.
+- Improve recommendation ranking and explainability.
+- Add more engineering career pathways.
+- Enhance salary prediction and market forecasting.
+- Introduce additional interactive analytics.
+- Explore LLM-based conversational career assistance.
+
+---
+
+## Author
+
+**Archana Raj**
+
+- GitHub: [archanaraj1025-maker](https://github.com/archanaraj1025-maker)
+- Project Repository: [NextHorizon Workforce Analytics](https://github.com/archanaraj1025-maker/NextHorizon-Workforce-Analytics)
+- Live Dashboard: [Open Application](https://nexthorizon-workforce-analytics-hkc5uasuf9kaqnxshwfnhi.streamlit.app/)
+
+---
+
+*NextHorizon Workforce Analytics â€” Turning Job Market Data into Career Intelligence.*
