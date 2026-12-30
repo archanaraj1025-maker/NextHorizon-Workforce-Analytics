@@ -249,3 +249,106 @@ GitHub: https://github.com/archanaraj1025-maker
 ---
 
 *This project was developed as a portfolio project to demonstrate data engineering, cloud integration, machine learning, workflow automation, and business intelligence skills.*
+
+
+## AI Workforce Agent API
+
+The repository also includes a FastAPI service that exposes the existing job-market analytics and candidate-analysis workflows over HTTP.
+
+### Current capabilities
+
+- Job-market question answering through the project's rule/keyword-based analytics router.
+- Top demanded skills, locations, and job roles.
+- Salary summaries grouped by currency.
+- Candidate job recommendations using the existing TF-IDF, text-similarity, skill-overlap, and role-relevance workflow.
+- Skill-gap analysis and a generated career roadmap.
+- Cached analytics and candidate-analysis results.
+
+> **Implementation note:** The current `answer_query()` agent is a deterministic, keyword-routed analytics component. It is not an LLM-based conversational model. Candidate matching uses the project's existing machine-learning/text-similarity implementation.
+
+### API endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | API welcome message and documentation path |
+| GET | `/health` | Dataset health and loaded record count |
+| POST | `/api/ask` | Ask a job-market analytics question |
+| GET | `/api/skills` | Top demanded skills |
+| GET | `/api/locations` | Top job locations |
+| GET | `/api/roles` | Top job roles |
+| GET | `/api/salary` | Salary summary by currency |
+| GET | `/api/recommendations` | Recommendations from the configured default profile |
+| GET | `/api/skill-gap` | Skill-gap report for the default profile |
+| GET | `/api/career-roadmap` | Career roadmap for the default profile |
+| POST | `/api/candidate-analysis` | Personalized recommendations, skill gaps, and roadmap |
+| GET | `/api/cache-info` | Cache statistics |
+
+### Run the API locally (Windows)
+
+From the repository root:
+
+```cmd
+py -3.11 -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
+pip install -r requirements-agent.txt
+python -m uvicorn api.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Open:
+- API root: `http://127.0.0.1:8000/`
+- Health: `http://127.0.0.1:8000/health`
+- Interactive Swagger docs: `http://127.0.0.1:8000/docs`
+
+### Example API requests
+
+Ask the workforce analytics agent:
+
+```bash
+curl -X POST "http://127.0.0.1:8000/api/ask" \
+  -H "Content-Type: application/json" \
+  -d "{\"question\":\"What are the top 5 skills?\"}"
+```
+
+Run personalized candidate analysis:
+
+```bash
+curl -X POST "http://127.0.0.1:8000/api/candidate-analysis" \
+  -H "Content-Type: application/json" \
+  -d "{\"skills\":[\"python\",\"sql\",\"excel\",\"power bi\"],\"preferred_role\":\"Data Analyst\"}"
+```
+
+### Deploy the API on Render
+
+A `render.yaml` Blueprint is included at the repository root. To deploy:
+
+1. Push the repository to GitHub.
+2. Sign in to Render and choose **New → Blueprint**.
+3. Connect `archanaraj1025-maker/NextHorizon-Workforce-Analytics`.
+4. Review the service settings from `render.yaml` and create the service.
+5. After deployment, open the generated service URL and verify `/health` and `/docs`.
+
+The API reads `data/processed/jobs_cleaned.csv` from the repository. Keep that file available in the deployed build. The current dataset is approximately 84 MB uncompressed, so confirm that the selected hosting plan supports the repository checkout and runtime memory requirements.
+
+No API secrets are required by the current offline analytics endpoints. Do not add AWS or Adzuna credentials to source code; configure any required credentials as host environment variables.
+
+### API deployment status
+
+The API has been tested locally. A public Render URL should only be added here after a successful deployment and external `/health` check.
+
+## Existing Streamlit dashboard
+
+The original Streamlit application remains in `app/app.py` and is run independently:
+
+```cmd
+streamlit run app/app.py
+```
+
+The FastAPI service is a separate backend process. The existing Streamlit app does not need to be replaced to deploy the API. Any future dashboard-to-API integration should be added as a separate, tested change so the current Adzuna, AWS S3, and recommendation workflows remain intact.
+
+## Repository maintenance notes
+
+- Keep `.env`, AWS credentials, private keys, and local user profiles out of Git.
+- The API service uses `requirements-agent.txt`; the Streamlit deployment uses `app/requirements.txt`.
+- The broader data-engineering and analytics environment uses the root `requirements.txt`.
+- The API's `/api/ask` endpoint currently routes supported questions using deterministic keyword matching; describe it accurately rather than claiming a generative LLM integration.
