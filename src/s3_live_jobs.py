@@ -3,7 +3,6 @@ from io import BytesIO
 import boto3
 import pandas as pd
 
-
 BUCKET_NAME = "ai-job-market-intelligence-archana"
 AWS_REGION = "ap-southeast-2"
 

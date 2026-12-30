@@ -1,5 +1,7 @@
-import pandas as pd
 from pathlib import Path
+
+import pandas as pd
+
 from adzuna_api import fetch_live_jobs
 
 OUTPUT_DIR = Path("data/live")

@@ -1,12 +1,5 @@
 from pyspark.sql import SparkSession
-from pyspark.sql.functions import (
-    col,
-    trim,
-    when,
-    lit,
-    current_timestamp,
-    to_timestamp
-)
+from pyspark.sql.functions import col, current_timestamp, lit, to_timestamp, trim, when
 
 INPUT_FILE = "data/live/adzuna_cleaned_jobs_latest.csv"
 OUTPUT_DIR = "data/live/pyspark_processed"

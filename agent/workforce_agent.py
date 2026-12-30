@@ -1,10 +1,9 @@
 
-from pathlib import Path
 import re
 from functools import lru_cache
+from pathlib import Path
 
 import pandas as pd
-
 
 # =====================================================
 # PROJECT CONFIGURATION
@@ -186,7 +185,7 @@ def salary_insights(limit=10):
     )
 
     return {
-        "salary_records": int(len(salary_data)),
+        "salary_records": len(salary_data),
         "currency_summary": summary.to_dict(orient="records"),
     }
 

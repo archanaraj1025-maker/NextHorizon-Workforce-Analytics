@@ -1,7 +1,8 @@
 
-import pandas as pd
-import os
 import json
+import os
+
+import pandas as pd
 
 from src.career_roadmap import ROLE_SKILLS
 

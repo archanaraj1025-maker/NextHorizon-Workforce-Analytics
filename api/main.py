@@ -1,30 +1,25 @@
 
-
 import logging
 from functools import lru_cache
-from typing import Any
 
 from fastapi import FastAPI, HTTPException, status
 from pydantic import BaseModel, Field
 
 from agent.workforce_agent import (
-    load_jobs,
     answer_query,
-    top_skills,
+    load_jobs,
+    salary_insights,
     top_locations,
     top_roles,
-    salary_insights,
+    top_skills,
 )
-
+from src.career_roadmap import generate_career_roadmap
 from src.job_matching import (
-    load_user_profile,
     load_job_data,
+    load_user_profile,
     recommend_jobs,
 )
-
 from src.skill_gap_analysis import analyze_skill_gaps
-from src.career_roadmap import generate_career_roadmap
-
 
 # =====================================================
 # APPLICATION CONFIGURATION
@@ -125,11 +120,12 @@ career guidance through a collection of REST API endpoints.
     redoc_url="/redoc",
     contact={
         "name": "NextHorizon Workforce Analytics",
-        "url": "https://github.com/archanaraj1025-maker/NextHorizon-Workforce-Analytics",
+        "url": (
+            "https://github.com/archanaraj1025-maker/"
+            "NextHorizon-Workforce-Analytics"
+        ),
     },
-    license_info={
-        "name": "MIT",
-    },
+    license_info={"name": "MIT"},
 )
 
 
@@ -138,9 +134,7 @@ career guidance through a collection of REST API endpoints.
 # =====================================================
 
 class Question(BaseModel):
-    """
-    Request model for the AI Workforce Assistant.
-    """
+    """Request model for the AI Workforce Assistant."""
 
     question: str = Field(
         ...,
@@ -156,17 +150,16 @@ class Question(BaseModel):
 
 
 class CandidateProfile(BaseModel):
-    """
-    Request model for personalized candidate analysis.
-    """
+    """Request model for personalized candidate analysis."""
 
     skills: list[str] = Field(
         ...,
         min_length=1,
-        description="List of technical and professional skills possessed by the candidate.",
-        examples=[
-            ["Python", "SQL", "Excel", "Power BI"]
-        ],
+        description=(
+            "List of technical and professional skills "
+            "possessed by the candidate."
+        ),
+        examples=[["Python", "SQL", "Excel", "Power BI"]],
     )
 
     preferred_role: str = Field(
@@ -187,18 +180,16 @@ class CandidateProfile(BaseModel):
 
 @lru_cache(maxsize=1)
 def get_cached_agent_jobs():
-    """
-    Load and cache the workforce analytics dataset.
-    """
+    """Load and cache the workforce analytics dataset."""
+
     logger.info("Loading agent dataset...")
     return load_jobs()
 
 
 @lru_cache(maxsize=1)
 def get_cached_matching_jobs():
-    """
-    Load and cache the job-matching dataset.
-    """
+    """Load and cache the job-matching dataset."""
+
     logger.info("Loading job matching dataset...")
     return load_job_data()
 
@@ -229,9 +220,8 @@ def get_cached_salary():
 
 @lru_cache(maxsize=64)
 def get_cached_answer(question: str):
-    """
-    Cache repeated AI Workforce Assistant questions.
-    """
+    """Cache repeated AI Workforce Assistant questions."""
+
     return answer_query(question)
 
 
@@ -246,6 +236,7 @@ def calculate_candidate_analysis(
 ):
     """
     Generate job recommendations, skill gaps and career roadmap.
+
     Results are cached for repeated candidate requests.
     """
 
@@ -259,10 +250,7 @@ def calculate_candidate_analysis(
     # Step 1: Load job dataset
     jobs = get_cached_matching_jobs()
 
-    logger.info(
-        "Loaded matching jobs: %s",
-        len(jobs),
-    )
+    logger.info("Loaded matching jobs: %s", len(jobs))
 
     # Step 2: Generate job recommendations
     recommendations = recommend_jobs(
@@ -338,14 +326,10 @@ def get_candidate_analysis(
     preferred_role = str(preferred_role).strip()
 
     if not normalized_skills:
-        raise ValueError(
-            "Please enter at least one valid skill."
-        )
+        raise ValueError("Please enter at least one valid skill.")
 
     if not preferred_role:
-        raise ValueError(
-            "Please enter a preferred job role."
-        )
+        raise ValueError("Please enter a preferred job role.")
 
     (
         recommendations,
@@ -373,7 +357,10 @@ def get_candidate_analysis(
     "/",
     tags=["General"],
     summary="API welcome information",
-    description="Returns the API name, version, running status and documentation location.",
+    description=(
+        "Returns the API name, version, running status "
+        "and documentation location."
+    ),
 )
 def home():
     return {
@@ -398,16 +385,11 @@ def home():
         "the workforce analytics dataset can be loaded."
     ),
     responses={
-        200: {
-            "description": "API and dataset are healthy.",
-        },
-        500: {
-            "description": "Dataset health check failed.",
-        },
+        200: {"description": "API and dataset are healthy."},
+        500: {"description": "Dataset health check failed."},
     },
 )
 def health_check():
-
     try:
         jobs = get_cached_agent_jobs()
 
@@ -424,7 +406,7 @@ def health_check():
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Dataset health check failed.",
-        )
+        ) from None
 
 
 # =====================================================
@@ -452,21 +434,16 @@ Example question:
 
 `Create a learning roadmap for an ECE second-year student.`
     """,
-    response_description="Structured answer generated by the AI Workforce Assistant.",
+    response_description=(
+        "Structured answer generated by the AI Workforce Assistant."
+    ),
     responses={
-        200: {
-            "description": "Question processed successfully.",
-        },
-        400: {
-            "description": "Invalid question.",
-        },
-        500: {
-            "description": "Question processing failed.",
-        },
+        200: {"description": "Question processed successfully."},
+        400: {"description": "Invalid question."},
+        500: {"description": "Question processing failed."},
     },
 )
 def ask_agent(payload: Question):
-
     question = payload.question.strip()
 
     if not question:
@@ -488,7 +465,7 @@ def ask_agent(payload: Question):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=str(error),
-        )
+        ) from error
 
     except Exception:
         logger.exception("Question processing failed")
@@ -496,7 +473,7 @@ def ask_agent(payload: Question):
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Unable to process the question.",
-        )
+        ) from None
 
 
 # =====================================================
@@ -507,10 +484,12 @@ def ask_agent(payload: Question):
     "/api/skills",
     tags=["Job Market Analytics"],
     summary="Get top in-demand skills",
-    description="Returns the most in-demand skills identified from the job dataset.",
+    description=(
+        "Returns the most in-demand skills identified "
+        "from the job dataset."
+    ),
 )
 def skills_analysis():
-
     try:
         return {
             "status": "success",
@@ -523,7 +502,7 @@ def skills_analysis():
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Unable to retrieve skills analysis.",
-        )
+        ) from None
 
 
 # =====================================================
@@ -537,7 +516,6 @@ def skills_analysis():
     description="Returns locations with job opportunities in the dataset.",
 )
 def locations_analysis():
-
     try:
         return {
             "status": "success",
@@ -550,7 +528,7 @@ def locations_analysis():
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Unable to retrieve location analysis.",
-        )
+        ) from None
 
 
 # =====================================================
@@ -564,7 +542,6 @@ def locations_analysis():
     description="Returns the most frequently occurring job roles in the dataset.",
 )
 def roles_analysis():
-
     try:
         return {
             "status": "success",
@@ -577,7 +554,7 @@ def roles_analysis():
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Unable to retrieve role analysis.",
-        )
+        ) from None
 
 
 # =====================================================
@@ -591,7 +568,6 @@ def roles_analysis():
     description="Returns salary insights calculated from the available job dataset.",
 )
 def salary_analysis():
-
     try:
         salary_data = get_cached_salary()
 
@@ -606,7 +582,7 @@ def salary_analysis():
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Unable to retrieve salary insights.",
-        )
+        ) from None
 
 
 # =====================================================
@@ -625,14 +601,13 @@ and the top 10 matching jobs.
     """,
 )
 def job_recommendations():
-
     try:
         (
             skills,
             role,
             jobs,
-            skill_gaps,
-            roadmap,
+            _skill_gaps,
+            _roadmap,
         ) = get_candidate_analysis()
 
         columns = [
@@ -668,7 +643,7 @@ def job_recommendations():
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=str(error),
-        )
+        ) from error
 
     except Exception:
         logger.exception("Job recommendation failed")
@@ -676,7 +651,7 @@ def job_recommendations():
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Unable to generate job recommendations.",
-        )
+        ) from None
 
 
 # =====================================================
@@ -695,14 +670,13 @@ Returns skills already possessed and missing skills.
     """,
 )
 def skill_gap():
-
     try:
         (
             skills,
             role,
-            jobs,
+            _jobs,
             skill_gaps,
-            roadmap,
+            _roadmap,
         ) = get_candidate_analysis()
 
         return {
@@ -711,14 +685,10 @@ def skill_gap():
             "preferred_role": role,
             "total_skills_identified": len(skill_gaps),
             "skills_already_have": int(
-                (
-                    skill_gaps["Skill_Status"] == "Already Have"
-                ).sum()
+                (skill_gaps["Skill_Status"] == "Already Have").sum()
             ),
             "missing_skills": int(
-                (
-                    skill_gaps["Skill_Status"] == "Skill Gap"
-                ).sum()
+                (skill_gaps["Skill_Status"] == "Skill Gap").sum()
             ),
             "skill_gap_analysis": skill_gaps.to_dict(
                 orient="records"
@@ -729,7 +699,7 @@ def skill_gap():
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=str(error),
-        )
+        ) from error
 
     except Exception:
         logger.exception("Skill gap analysis failed")
@@ -737,7 +707,7 @@ def skill_gap():
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Unable to perform skill gap analysis.",
-        )
+        ) from None
 
 
 # =====================================================
@@ -754,13 +724,12 @@ and its preferred job role.
     """,
 )
 def career_roadmap():
-
     try:
         (
-            skills,
+            _skills,
             role,
-            jobs,
-            skill_gaps,
+            _jobs,
+            _skill_gaps,
             roadmap,
         ) = get_candidate_analysis()
 
@@ -777,7 +746,7 @@ def career_roadmap():
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=str(error),
-        )
+        ) from error
 
     except Exception:
         logger.exception("Career roadmap failed")
@@ -785,7 +754,7 @@ def career_roadmap():
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Unable to generate career roadmap.",
-        )
+        ) from None
 
 
 # =====================================================
@@ -815,19 +784,12 @@ Preferred role: Data Analyst
     """,
     response_description="Complete candidate analysis report.",
     responses={
-        200: {
-            "description": "Candidate analysis completed successfully.",
-        },
-        400: {
-            "description": "Invalid candidate profile.",
-        },
-        500: {
-            "description": "Candidate analysis failed.",
-        },
+        200: {"description": "Candidate analysis completed successfully."},
+        400: {"description": "Invalid candidate profile."},
+        500: {"description": "Candidate analysis failed."},
     },
 )
 def candidate_analysis(payload: CandidateProfile):
-
     try:
         logger.info(
             "Candidate analysis requested for role: %s",
@@ -864,38 +826,25 @@ def candidate_analysis(payload: CandidateProfile):
 
         return {
             "status": "success",
-
             "candidate_profile": {
                 "skills": skills,
                 "preferred_role": role,
             },
-
             "total_recommendations": len(jobs),
-
             "recommendations": jobs[columns].head(10).to_dict(
                 orient="records"
             ),
-
             "total_skills_identified": len(skill_gaps),
-
             "skills_already_have": int(
-                (
-                    skill_gaps["Skill_Status"] == "Already Have"
-                ).sum()
+                (skill_gaps["Skill_Status"] == "Already Have").sum()
             ),
-
             "missing_skills": int(
-                (
-                    skill_gaps["Skill_Status"] == "Skill Gap"
-                ).sum()
+                (skill_gaps["Skill_Status"] == "Skill Gap").sum()
             ),
-
             "skill_gap_analysis": skill_gaps.to_dict(
                 orient="records"
             ),
-
             "total_learning_steps": len(roadmap),
-
             "career_roadmap": roadmap.to_dict(
                 orient="records"
             ),
@@ -905,15 +854,13 @@ def candidate_analysis(payload: CandidateProfile):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=str(error),
-        )
+        ) from error
 
     except HTTPException:
         raise
 
     except Exception:
-        logger.exception(
-            "Unexpected candidate analysis error"
-        )
+        logger.exception("Unexpected candidate analysis error")
 
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -921,7 +868,7 @@ def candidate_analysis(payload: CandidateProfile):
                 "An internal error occurred during candidate analysis. "
                 "Check server logs for details."
             ),
-        )
+        ) from None
 
 
 # =====================================================
@@ -940,35 +887,18 @@ Useful for monitoring repeated requests and cache performance.
     """,
 )
 def cache_info():
-
     return {
         "dataset_cache": {
-            "agent_jobs": (
-                get_cached_agent_jobs.cache_info()._asdict()
-            ),
-            "matching_jobs": (
-                get_cached_matching_jobs.cache_info()._asdict()
-            ),
+            "agent_jobs": get_cached_agent_jobs.cache_info()._asdict(),
+            "matching_jobs": get_cached_matching_jobs.cache_info()._asdict(),
         },
-
         "analytics_cache": {
-            "skills": (
-                get_cached_skills.cache_info()._asdict()
-            ),
-            "locations": (
-                get_cached_locations.cache_info()._asdict()
-            ),
-            "roles": (
-                get_cached_roles.cache_info()._asdict()
-            ),
-            "salary": (
-                get_cached_salary.cache_info()._asdict()
-            ),
-            "answers": (
-                get_cached_answer.cache_info()._asdict()
-            ),
+            "skills": get_cached_skills.cache_info()._asdict(),
+            "locations": get_cached_locations.cache_info()._asdict(),
+            "roles": get_cached_roles.cache_info()._asdict(),
+            "salary": get_cached_salary.cache_info()._asdict(),
+            "answers": get_cached_answer.cache_info()._asdict(),
         },
-
         "candidate_cache": (
             calculate_candidate_analysis.cache_info()._asdict()
         ),

@@ -1,8 +1,9 @@
 
-from pathlib import Path
-from datetime import datetime
 import json
 import re
+from datetime import datetime
+from pathlib import Path
+
 import pandas as pd
 
 SOURCE_FILE = Path("data/raw/jobs_source.xlsx")
@@ -109,9 +110,9 @@ def main():
         "output_file": str(OUTPUT_FILE),
         "original_rows": int(original_rows),
         "duplicate_rows_removed": duplicates_removed,
-        "cleaned_rows": int(len(df)),
+        "cleaned_rows": len(df),
         "rows_removed_total": int(original_rows - len(df)),
-        "total_columns": int(len(df.columns)),
+        "total_columns": len(df.columns),
         "columns": list(df.columns),
         "missing_values_before": missing_before,
         "missing_values_after": {

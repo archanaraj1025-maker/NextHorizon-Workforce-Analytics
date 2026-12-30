@@ -1,5 +1,6 @@
-import pandas as pd
 from pathlib import Path
+
+import pandas as pd
 
 INPUT_FILE = Path("data/live/adzuna_live_jobs.csv")
 OUTPUT_FILE = Path("data/live/adzuna_cleaned_jobs_latest.csv")

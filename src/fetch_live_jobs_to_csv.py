@@ -1,6 +1,9 @@
+
 import sys
 from pathlib import Path
+
 import pandas as pd
+import requests
 
 from src.adzuna_api import fetch_live_jobs
 
@@ -21,7 +24,7 @@ JOB_ROLES = [
     "Cloud Engineer",
     "DevOps Engineer",
     "Business Analyst",
-    "Full Stack Developer"
+    "Full Stack Developer",
 ]
 
 JOBS_PER_ROLE = 10
@@ -39,7 +42,7 @@ def main():
             jobs = fetch_live_jobs(
                 query=role,
                 location="India",
-                results_per_page=JOBS_PER_ROLE
+                results_per_page=JOBS_PER_ROLE,
             )
 
             print(f"Jobs received: {len(jobs)}")
@@ -59,10 +62,16 @@ def main():
                     "maximum_salary": job.get("salary_max"),
                     "currency": "INR",
                     "job_url": job.get("redirect_url"),
-                    "source": "Adzuna"
+                    "source": "Adzuna",
                 })
 
-        except Exception as error:
+        except (
+            requests.RequestException,
+            RuntimeError,
+            ValueError,
+            TypeError,
+            KeyError,
+        ) as error:
             print(f"Failed for {role}: {error}")
 
     if not all_jobs:
@@ -89,6 +98,6 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except Exception as error:
+    except (RuntimeError, ValueError, OSError, TypeError) as error:
         print("Live job fetch failed:", error)
         sys.exit(1)

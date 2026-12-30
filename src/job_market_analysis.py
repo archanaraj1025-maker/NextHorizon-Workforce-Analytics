@@ -19,9 +19,8 @@ OUTPUT_PATH = f"s3a://{BUCKET_NAME}/job-market-insights/"
 
 session = boto3.Session(region_name=AWS_REGION)
 credentials = session.get_credentials()
-
 if credentials is None:
-    raise Exception("AWS credentials not found!")
+    raise RuntimeError("AWS credentials not found!")
 
 frozen_credentials = credentials.get_frozen_credentials()
 

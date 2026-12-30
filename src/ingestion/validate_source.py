@@ -1,7 +1,8 @@
 
-from pathlib import Path
-from datetime import datetime
 import json
+from datetime import datetime
+from pathlib import Path
+
 import pandas as pd
 
 SOURCE_FILE = Path("data/raw/jobs_source.xlsx")
@@ -47,8 +48,8 @@ def main():
         "project": "CareerPulse AI",
         "source_file": str(SOURCE_FILE),
         "validated_at": datetime.now().isoformat(timespec="seconds"),
-        "total_rows": int(len(df)),
-        "total_columns": int(len(df.columns)),
+        "total_rows": len(df),
+        "total_columns": len(df.columns),
         "column_names": columns,
         "duplicate_rows": int(df.duplicated().sum()),
         "missing_values": {

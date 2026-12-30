@@ -1,12 +1,12 @@
-import re
-import pandas as pd
 
+import re
+
+import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
+from src.career_roadmap import LEARNING_CONTENT, ROLE_SKILLS
 from src.job_matching import clean_text, normalize_skill
-from src.career_roadmap import ROLE_SKILLS, LEARNING_CONTENT
-
 
 # --------------------------------------------------
 # ROLE KEYWORDS FOR LIVE JOB MATCHING
@@ -14,61 +14,86 @@ from src.career_roadmap import ROLE_SKILLS, LEARNING_CONTENT
 
 ROLE_KEYWORDS = {
     "data analyst": [
-        "data analyst", "data analytics", "reporting analyst",
-        "business data analyst", "business systems analyst",
-        "mis analyst", "data analysis"
+        "data analyst",
+        "data analytics",
+        "reporting analyst",
+        "business data analyst",
+        "business systems analyst",
+        "mis analyst",
+        "data analysis",
     ],
     "data scientist": [
-        "data scientist", "data science", "applied scientist"
+        "data scientist",
+        "data science",
+        "applied scientist",
     ],
     "data engineer": [
-        "data engineer", "data engineering", "etl developer"
+        "data engineer",
+        "data engineering",
+        "etl developer",
     ],
     "business analyst": [
-        "business analyst", "business analysis",
-        "business systems analyst", "process analyst"
+        "business analyst",
+        "business analysis",
+        "business systems analyst",
+        "process analyst",
     ],
     "machine learning engineer": [
-        "machine learning engineer", "ml engineer"
+        "machine learning engineer",
+        "ml engineer",
     ],
     "ai engineer": [
-        "ai engineer", "artificial intelligence engineer",
-        "generative ai engineer", "llm engineer"
+        "ai engineer",
+        "artificial intelligence engineer",
+        "generative ai engineer",
+        "llm engineer",
     ],
     "python developer": [
-        "python developer", "python engineer",
-        "python programmer", "python backend developer",
-        "python automation engineer"
+        "python developer",
+        "python engineer",
+        "python programmer",
+        "python backend developer",
+        "python automation engineer",
     ],
     "sql developer": [
-        "sql developer", "database developer",
-        "database engineer"
+        "sql developer",
+        "database developer",
+        "database engineer",
     ],
     "power bi developer": [
-        "power bi developer", "powerbi developer",
-        "bi developer"
+        "power bi developer",
+        "powerbi developer",
+        "bi developer",
     ],
     "bi analyst": [
-        "bi analyst", "business intelligence analyst"
+        "bi analyst",
+        "business intelligence analyst",
     ],
     "software developer": [
-        "software developer", "software engineer",
-        "application developer", "full stack developer"
+        "software developer",
+        "software engineer",
+        "application developer",
+        "full stack developer",
     ],
     "cloud data engineer": [
-        "cloud data engineer", "aws data engineer"
+        "cloud data engineer",
+        "aws data engineer",
     ],
     "iot engineer": [
-        "iot engineer", "iot developer"
+        "iot engineer",
+        "iot developer",
     ],
     "embedded systems engineer": [
-        "embedded systems engineer", "embedded software engineer",
-        "firmware engineer"
+        "embedded systems engineer",
+        "embedded software engineer",
+        "firmware engineer",
     ],
     "vlsi design engineer": [
-        "vlsi design engineer", "rtl design engineer",
-        "asic design engineer", "physical design engineer"
-    ]
+        "vlsi design engineer",
+        "rtl design engineer",
+        "asic design engineer",
+        "physical design engineer",
+    ],
 }
 
 
@@ -84,16 +109,35 @@ SKILL_DICTIONARY = sorted(
     }
     | set(LEARNING_CONTENT.keys())
     | {
-        "power bi", "excel", "power query", "tableau",
-        "pandas", "numpy", "scikit-learn", "tensorflow",
-        "pytorch", "mongodb", "postgresql", "javascript",
-        "react", "html", "css", "git", "github",
-        "rest api", "api", "kubernetes", "jenkins",
-        "verilog", "vhdl", "matlab", "linux",
-        "communication protocols"
+        "power bi",
+        "excel",
+        "power query",
+        "tableau",
+        "pandas",
+        "numpy",
+        "scikit-learn",
+        "tensorflow",
+        "pytorch",
+        "mongodb",
+        "postgresql",
+        "javascript",
+        "react",
+        "html",
+        "css",
+        "git",
+        "github",
+        "rest api",
+        "api",
+        "kubernetes",
+        "jenkins",
+        "verilog",
+        "vhdl",
+        "matlab",
+        "linux",
+        "communication protocols",
     },
     key=len,
-    reverse=True
+    reverse=True,
 )
 
 
@@ -138,7 +182,7 @@ def prepare_live_jobs(live_jobs):
         "company": "company_name",
         "description": "job_description",
         "created": "job_uploaded",
-        "redirect_url": "job_url"
+        "redirect_url": "job_url",
     }
 
     for old_name, new_name in column_mapping.items():
@@ -146,9 +190,15 @@ def prepare_live_jobs(live_jobs):
             jobs[new_name] = jobs[old_name]
 
     required_columns = [
-        "job_id", "title", "company_name", "location",
-        "job_description", "job_uploaded", "minimum_salary",
-        "maximum_salary", "job_url"
+        "job_id",
+        "title",
+        "company_name",
+        "location",
+        "job_description",
+        "job_uploaded",
+        "minimum_salary",
+        "maximum_salary",
+        "job_url",
     ]
 
     for column in required_columns:
@@ -156,8 +206,11 @@ def prepare_live_jobs(live_jobs):
             jobs[column] = ""
 
     text_columns = [
-        "job_id", "title", "company_name",
-        "location", "job_description"
+        "job_id",
+        "title",
+        "company_name",
+        "location",
+        "job_description",
     ]
 
     for column in text_columns:
@@ -175,13 +228,16 @@ def prepare_live_jobs(live_jobs):
     jobs["experience"] = ""
 
     jobs["job_text"] = (
-        jobs["title"] + " "
-        + jobs["tags_and_skills"] + " "
+        jobs["title"]
+        + " "
+        + jobs["tags_and_skills"]
+        + " "
         + jobs["job_description"]
     ).apply(clean_text)
 
     jobs = jobs.drop_duplicates(
-        subset=["job_id"], keep="first"
+        subset=["job_id"],
+        keep="first",
     )
 
     return jobs.reset_index(drop=True)
@@ -208,9 +264,10 @@ def calculate_live_role_score(title, description, preferred_role):
         return 100.0
 
     # Related analyst titles can be relevant to Data Analyst.
-    if role == "data analyst":
-        if "analyst" in title or "analytics" in title:
-            return 65.0
+    if role == "data analyst" and (
+        "analyst" in title or "analytics" in title
+    ):
+        return 65.0
 
     # Description-based evidence is weaker than title evidence.
     description_hits = sum(
@@ -281,7 +338,9 @@ def recommend_live_jobs(live_jobs, user_skills, preferred_role):
         job_skills = set(job["extracted_skills"])
 
         role_score = calculate_live_role_score(
-            title, description, role
+            title,
+            description,
+            role,
         )
 
         matched_user_skills = user_skill_set.intersection(job_skills)
@@ -308,7 +367,7 @@ def recommend_live_jobs(live_jobs, user_skills, preferred_role):
         vectorizer = TfidfVectorizer(
             stop_words="english",
             ngram_range=(1, 2),
-            max_features=30000
+            max_features=30000,
         )
 
         job_vectors = vectorizer.fit_transform(jobs["job_text"])
@@ -333,8 +392,8 @@ def recommend_live_jobs(live_jobs, user_skills, preferred_role):
         + 0.10 * jobs["Text_Similarity_Score"]
     ).round(2)
 
-    # Avoid recommending unrelated jobs just because they contain
-    # one common technical skill.
+    # Avoid recommending unrelated jobs just because they
+    # contain one common technical skill.
     title_relevant = jobs["Role_Relevance_Score"] >= 65
 
     skill_relevant = (
@@ -348,7 +407,7 @@ def recommend_live_jobs(live_jobs, user_skills, preferred_role):
 
     jobs = jobs.sort_values(
         by="Match_Score",
-        ascending=False
+        ascending=False,
     ).reset_index(drop=True)
 
     print(f"\nLive jobs received: {len(prepare_live_jobs(live_jobs))}")
