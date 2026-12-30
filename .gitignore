@@ -61,3 +61,5 @@ app/*backup*.py
 
 # Full local environment snapshot
 requirements_full.txt
+
+*_backup_before_*.py

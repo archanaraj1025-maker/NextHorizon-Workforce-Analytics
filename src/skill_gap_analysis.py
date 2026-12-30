@@ -1,3 +1,4 @@
+
 import pandas as pd
 import os
 import json
@@ -7,34 +8,63 @@ from src.career_roadmap import ROLE_SKILLS
 OUTPUT_PATH = "outputs/skill_gap.csv"
 
 
+# Standardize skill names
+SKILL_ALIASES = {
+    "powerbi": "power bi",
+    "power-bi": "power bi",
+    "ms power bi": "power bi",
+    "microsoft power bi": "power bi",
+
+    "ms excel": "excel",
+    "microsoft excel": "excel",
+    "advanced ms excel": "advanced excel",
+
+    "machine-learning": "machine learning",
+    "ml": "machine learning",
+
+    "structured query language": "sql",
+    "mysql database": "mysql",
+
+    "python programming": "python",
+    "python language": "python",
+
+    "ms power query": "power query",
+    "microsoft power query": "power query"
+}
+
+
 def normalize_skill(skill):
+    if pd.isna(skill):
+        return ""
+
     skill = str(skill).strip().lower()
+    skill = " ".join(skill.split())
 
-    aliases = {
-        "powerbi": "power bi",
-        "power-bi": "power bi",
-        "ms excel": "excel",
-        "microsoft excel": "excel",
-        "machine-learning": "machine learning",
-        "ml": "machine learning",
-        "structured query language": "sql",
-        "python programming": "python"
-    }
-
-    return aliases.get(skill, skill)
+    return SKILL_ALIASES.get(skill, skill)
 
 
 def extract_skills(text):
     if pd.isna(text):
         return []
 
-    skills = str(text).lower().split(",")
+    skills = str(text).split(",")
 
-    return [
+    normalized_skills = {
         normalize_skill(skill)
         for skill in skills
-        if skill.strip()
-    ]
+        if str(skill).strip()
+    }
+
+    return sorted(
+        skill for skill in normalized_skills if skill
+    )
+
+
+def normalize_role(role):
+    if not role:
+        return ""
+
+    return " ".join(str(role).strip().lower().split())
 
 
 def analyze_skill_gaps(
@@ -42,34 +72,38 @@ def analyze_skill_gaps(
     user_skills,
     preferred_role=None
 ):
+    # Normalize candidate skills
     user_skills = {
         normalize_skill(skill)
         for skill in user_skills
+        if normalize_skill(skill)
     }
 
-    # Apply role-specific skill filtering
+    # Role-specific skill filtering
     allowed_skills = None
+    role_key = normalize_role(preferred_role)
 
-    if preferred_role:
-        role_key = preferred_role.strip().lower()
-
-        if role_key in ROLE_SKILLS:
-            allowed_skills = {
-                normalize_skill(skill)
-                for skill in ROLE_SKILLS[role_key]
-            }
+    if role_key in ROLE_SKILLS:
+        allowed_skills = {
+            normalize_skill(skill)
+            for skill in ROLE_SKILLS[role_key]
+            if normalize_skill(skill)
+        }
 
     skill_counts = {}
 
+    # Count skills required by recommended jobs
     for _, job in recommendations.iterrows():
 
         required_skills = set(
-            extract_skills(job.get("tags_and_skills", ""))
+            extract_skills(
+                job.get("tags_and_skills", "")
+            )
         )
 
         if allowed_skills is not None:
-            required_skills = required_skills.intersection(
-                allowed_skills
+            required_skills = (
+                required_skills.intersection(allowed_skills)
             )
 
         for skill in required_skills:
@@ -106,7 +140,7 @@ def analyze_skill_gaps(
         result = result.sort_values(
             by="Jobs_Requiring_Skill",
             ascending=False
-        )
+        ).reset_index(drop=True)
 
     return result
 
@@ -132,7 +166,9 @@ def main():
     preferred_role = profile.get("preferred_role")
 
     if not user_skills:
-        raise ValueError("Candidate skills are missing.")
+        raise ValueError(
+            "Candidate skills are missing."
+        )
 
     result = analyze_skill_gaps(
         recommendations,
@@ -154,7 +190,11 @@ def main():
     print(preferred_role)
 
     print("\nSKILL GAP RESULTS:")
-    print(result.to_string(index=False))
+
+    if result.empty:
+        print("No matching skills found.")
+    else:
+        print(result.to_string(index=False))
 
     print("\nSkill gap analysis completed!")
     print("Output:", OUTPUT_PATH)
