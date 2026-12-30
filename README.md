@@ -1,5 +1,12 @@
 ﻿# NextHorizon Workforce Analytics
 
+![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi)
+![Power BI](https://img.shields.io/badge/Power%20BI-Analytics-F2C811?logo=powerbi)
+![AWS](https://img.shields.io/badge/AWS-Cloud-232F3E?logo=amazonaws)
+![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)
+
 ### AI-Powered Job Recommendation & Career Guidance
 
 An end-to-end workforce analytics and career intelligence platform that combines live job-market data, machine learning-based job recommendations, skill-gap analysis, personalized career roadmaps, and engineering student guidance.
