@@ -126,42 +126,8 @@ The Power BI report contains 11 pages:
 ---
 
 ## System Architecture
+<img width="1636" height="2484" alt="image" src="https://github.com/user-attachments/assets/ecc9c58f-c400-4d73-bf26-600c203918d2" />
 
-```mermaid
-flowchart TD
-    A[Historical Job Dataset] --> B[Data Cleaning and Validation]
-    B --> C[Python and Pandas Processing]
-    C --> D[PySpark Processing]
-    D --> E[Processed CSV and Parquet]
-    E --> F[AWS S3 Storage]
-    F --> G[Amazon Athena]
-    G --> H[Job Market Analytics]
-
-    I[Adzuna Live Job API] --> J[Live Job Processing]
-    J --> K[Live Job Recommendations]
-
-    L[Apache Airflow] --> C
-    L --> F
-
-    H --> M[Machine Learning and Career Intelligence]
-    K --> M
-
-    M --> N[Job Recommendations]
-    M --> O[Skill Gap Analysis]
-    M --> P[Career Roadmaps]
-
-    Q[FastAPI Backend] --> R[AI Workforce Assistant]
-    M --> Q
-
-    N --> S[Streamlit Dashboard]
-    O --> S
-    P --> S
-    R --> S
-
-    H --> T[Power BI Dashboard]
-```
-
----
 
 ## AI and Recommendation Methodology
 
